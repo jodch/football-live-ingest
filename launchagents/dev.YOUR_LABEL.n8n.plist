@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>dev.YOUR_LABEL.n8n</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Full path to n8n binary installed via npm/nvm.
+             Get it with: which n8n   (after activating nvm) -->
+        <string>/Users/YOUR_USERNAME/.nvm/versions/node/vX.X.X/bin/n8n</string>
+        <string>start</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR_USERNAME/.n8n/logs/n8n.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR_USERNAME/.n8n/logs/n8n.error.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <!-- Must include the nvm bin dir so n8n can spawn sub-processes -->
+        <key>PATH</key>
+        <string>/Users/YOUR_USERNAME/.nvm/versions/node/vX.X.X/bin:/usr/local/bin:/usr/bin:/bin</string>
+
+        <!-- Bind to all interfaces so the Cloudflare tunnel can reach it -->
+        <key>N8N_HOST</key>
+        <string>0.0.0.0</string>
+
+        <!-- Public URL exposed by the Cloudflare tunnel -->
+        <key>N8N_EDITOR_BASE_URL</key>
+        <string>https://YOUR_N8N_DOMAIN</string>
+
+        <key>WEBHOOK_URL</key>
+        <string>https://YOUR_N8N_DOMAIN/</string>
+
+        <!-- Allow arbitrary npm modules in Code nodes -->
+        <key>NODE_FUNCTION_ALLOW_BUILTIN</key>
+        <string>*</string>
+
+        <key>NODE_FUNCTION_ALLOW_EXTERNAL</key>
+        <string>*</string>
+    </dict>
+</dict>
+</plist>

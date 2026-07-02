@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>dev.YOUR_LABEL.cloudflared</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Install cloudflared: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/ -->
+        <string>/usr/local/bin/cloudflared</string>
+        <string>tunnel</string>
+        <string>run</string>
+        <!-- Replace with your tunnel name (created via: cloudflared tunnel create YOUR_TUNNEL_NAME) -->
+        <string>YOUR_TUNNEL_NAME</string>
+    </array>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Logs go to ~/.cloudflared/ by default after login -->
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR_USERNAME/.cloudflared/tunnel.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR_USERNAME/.cloudflared/tunnel.error.log</string>
+</dict>
+</plist>

@@ -1,0 +1,13 @@
+{
+  "name": "mundial-ingest",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node ingest.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "mongodb": "^6.11.0",
+    "ws": "^8.18.0"
+  }
+}

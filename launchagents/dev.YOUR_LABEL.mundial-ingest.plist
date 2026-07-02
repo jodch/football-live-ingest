@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>dev.YOUR_LABEL.mundial-ingest</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Full path to node — LaunchAgents don't inherit shell PATH.
+             Get it with: which node   (after activating nvm) -->
+        <string>/Users/YOUR_USERNAME/.nvm/versions/node/vX.X.X/bin/node</string>
+        <string>/Users/YOUR_USERNAME/Documents/mundial-ingest/ingest.mjs</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/YOUR_USERNAME/Documents/mundial-ingest</string>
+
+    <!-- Restart the process automatically if it crashes -->
+    <key>KeepAlive</key>
+    <true/>
+
+    <!-- Start when the user logs in -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- Wait at least 10 s before restarting on repeated crashes -->
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR_USERNAME/Documents/mundial-ingest/logs/ingest.stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR_USERNAME/Documents/mundial-ingest/logs/ingest.stderr.log</string>
+</dict>
+</plist>
