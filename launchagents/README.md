@@ -1,6 +1,6 @@
 # LaunchAgents — setup de infraestructura local (macOS)
 
-Los LaunchAgents son el mecanismo de macOS (`launchd`) para arrancar procesos automáticamente cuando el usuario inicia sesión y mantenerlos vivos si crashean. Este proyecto usa cuatro servicios, cada uno con su plist.
+Los LaunchAgents son el mecanismo de macOS (`launchd`) para arrancar procesos automáticamente cuando el usuario inicia sesión y mantenerlos vivos si crashean. Este proyecto usa tres servicios, cada uno con su plist.
 
 ## Prerrequisitos generales
 
@@ -106,21 +106,20 @@ tail -f logs/ingest.stdout.log | grep --line-buffered -v -E '\[watcher\]|\[auto\
 
 ---
 
-## 3. Cloudflare Tunnel (opcional — solo si usás n8n expuesto a internet)
+## 3. Cloudflare Tunnel (opcional — acceso SSH seguro sin abrir puertos)
 
-Expone n8n bajo un dominio propio con SSL sin abrir puertos en el router.
+Permite conectarse por SSH a esta máquina desde cualquier red sin exponer puertos en el router. Se usó para establecer una conexión SSH segura vía Cloudflare Access.
 
 **Prerrequisitos:**
 - Cuenta en [Cloudflare](https://cloudflare.com) con un dominio gestionado ahí
 - `cloudflared` instalado: `brew install cloudflared`
 
-**Setup del túnel (una sola vez):**
+**Setup del túnel SSH (una sola vez):**
 ```bash
 cloudflared tunnel login           # abre el browser para autenticar
 cloudflared tunnel create YOUR_TUNNEL_NAME
 # Anota el UUID del túnel que muestra el comando
 
-# Configurar el túnel para apuntar a n8n local
 # Crear ~/.cloudflared/config.yml:
 ```
 
@@ -129,14 +128,14 @@ tunnel: YOUR_TUNNEL_UUID
 credentials-file: /Users/YOUR_USERNAME/.cloudflared/YOUR_TUNNEL_UUID.json
 
 ingress:
-  - hostname: YOUR_N8N_DOMAIN
-    service: http://localhost:5678
+  - hostname: ssh.YOUR_DOMAIN
+    service: ssh://localhost:22
   - service: http_status:404
 ```
 
 ```bash
 # Crear el registro DNS en Cloudflare
-cloudflared tunnel route dns YOUR_TUNNEL_NAME YOUR_N8N_DOMAIN
+cloudflared tunnel route dns YOUR_TUNNEL_NAME ssh.YOUR_DOMAIN
 ```
 
 **LaunchAgent:**
@@ -146,29 +145,6 @@ cloudflared tunnel route dns YOUR_TUNNEL_NAME YOUR_N8N_DOMAIN
 ```bash
 launchctl load ~/Library/LaunchAgents/dev.YOUR_LABEL.cloudflared.plist
 ```
-
----
-
-## 4. n8n (opcional — alerting y automatizaciones)
-
-Self-hosted automation para monitoreo del ingest, backups y alertas por Telegram.
-
-**Instalación:**
-```bash
-npm install -g n8n
-mkdir -p ~/.n8n/logs
-```
-
-**LaunchAgent:**
-1. Copiar `dev.YOUR_LABEL.n8n.plist` a `~/Library/LaunchAgents/`
-2. Reemplazar `YOUR_USERNAME`, `YOUR_LABEL`, `vX.X.X` y `YOUR_N8N_DOMAIN`
-3. Si no usás Cloudflare, podés sacar `N8N_EDITOR_BASE_URL` y `WEBHOOK_URL`
-4. Cargar:
-```bash
-launchctl load ~/Library/LaunchAgents/dev.YOUR_LABEL.n8n.plist
-```
-
-Acceso local: `http://localhost:5678`
 
 ---
 
